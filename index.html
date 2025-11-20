@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Ngày Nhà Giáo Việt Nam 20/11</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #333;
+            position: relative;
+            transition: background 0.8s ease;
+        }
+        
+        body.light-mode {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .card {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1.5s ease-out;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .dark-mode .card {
+            background: rgba(30, 41, 59, 0.9);
+            color: #e2e8f0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #1e3c72, #4a7dff, #1e3c72);
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .dark-mode .card::before {
+            background: linear-gradient(90deg, #475569, #94a3b8, #475569);
+        }
+        
+        .header {
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .book-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            display: block;
+            color: #1e3c72;
+            animation: bounce 3s infinite;
+        }
+        
+        .dark-mode .book-icon {
+            color: #94a3b8;
+        }
+        
+        .title {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #1e3c72;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .dark-mode .title {
+            color: #e2e8f0;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #4a7dff;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .dark-mode .subtitle {
+            color: #94a3b8;
+        }
+        
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            text-align: left;
+            padding: 0 10px;
+            color: #475569;
+        }
+        
+        .dark-mode .message {
+            color: #cbd5e1;
+        }
+        
+        .quote {
+            font-style: italic;
+            margin: 25px 0;
+            padding: 20px;
+            border-left: 4px solid #4a7dff;
+            background: rgba(74, 125, 255, 0.08);
+            border-radius: 0 12px 12px 0;
+            text-align: left;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            color: #475569;
+        }
+        
+        .dark-mode .quote {
+            background: rgba(148, 163, 184, 0.15);
+            border-left: 4px solid #94a3b8;
+            color: #e2e8f0;
+        }
+        
+        .quote::before {
+            content: """;
+            font-size: 4rem;
+            color: rgba(74, 125, 255, 0.3);
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            font-family: Georgia, serif;
+        }
+        
+        .dark-mode .quote::before {
+            color: rgba(148, 163, 184, 0.3);
+        }
+        
+        .signature {
+            font-weight: bold;
+            margin-top: 35px;
+            font-size: 1.4rem;
+            color: #1e3c72;
+        }
+        
+        .dark-mode .signature {
+            color: #e2e8f0;
+        }
+        
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: #4a7dff;
+            transform: rotate(45deg);
+            opacity: 0;
+            box-shadow: 0 0 10px rgba(74, 125, 255, 0.5);
+        }
+        
+        .dark-mode .heart {
+            background: #94a3b8;
+            box-shadow: 0 0 10px rgba(148, 163, 184, 0.5);
+        }
+        
+        .heart:before, .heart:after {
+            content: '';
+            width: 24px;
+            height: 24px;
+            background: inherit;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .heart:before {
+            top: -12px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -12px;
+        }
+        
+        .flower {
+            position: absolute;
+            font-size: 2.2rem;
+            opacity: 0;
+            animation: float 6s linear infinite;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            opacity: 0;
+        }
+        
+        .highlight {
+            color: #4a7dff;
+            font-weight: 600;
+        }
+        
+        .dark-mode .highlight {
+            color: #94a3b8;
+        }
+        
+        .theme-toggle {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            color: #1e3c72;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .dark-mode .theme-toggle {
+            background: rgba(30, 41, 59, 0.9);
+            color: #e2e8f0;
+        }
+        
+        .theme-toggle:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        .theme-icon {
+            font-size: 1.2rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        @media (max-width: 600px) {
+            .title {
+                font-size: 2.2rem;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+            }
+            
+            .card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="book-icon">📚</div>
+                <h1 class="title">Chúc Mừng Ngày Nhà Giáo Việt Nam 20/11</h1>
+                <div class="subtitle">Tri ân những người lái đò thầm lặng</div>
+            </div>
+            
+            <div class="message">
+                <p>Kính gửi <span class="highlight">Quý Thầy Cô</span>!</p>
+                <p>Nhân ngày Nhà giáo Việt Nam 20/11, chúng em xin gửi đến thầy cô lời chúc chân thành và sâu sắc nhất.</p>
+                
+                <div class="quote">
+                    "nhân ngày 20/11 em cảm ơn thầy đã hướng dẫn em một đứa cố chấp không giỏi giang gì. Nhưng càng vì thế em càng biết ơn thầy vì đã cho em cơ hội cho em một cách nhìn mới về thế giới. Em rất biết ơn thầy vì đã dẫn dắt để hiện tại những gì em có không gì là không có bàn tay thầy cả. Em thật sự cảm ơn thầy "
+                </div>
+                
+                <p>Chúc thầy cô luôn dồi dào sức khỏe, tràn đầy hạnh phúc và tiếp tục sự nghiệp <span class="highlight">"trồng người"</span> cao quý.</p>
+                <p>TÔ MINH HƯNG</p>
+            </div>
+            
+            <div class="signature">
+                Kính chúc,<br>
+                Học trò của Thầy/Cô
+            </div>
+            
+            <div class="hearts" id="hearts"></div>
+        </div>
+    </div>
+    
+    <button class="theme-toggle" id="themeToggle">
+        <span class="theme-icon">☀️</span>
+        <span>Chế độ sáng</span>
+    </button>
+
+    <script>
+        // Tạo trái tim bay
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // Vị trí ngẫu nhiên
+            const left = Math.random() * 100;
+            const animationDuration = 3 + Math.random() * 5;
+            const size = 16 + Math.random() * 16;
+            
+            heart.style.left = `${left}%`;
+            heart.style.width = `${size}px`;
+            heart.style.height = `${size}px`;
+            heart.style.animation = `fadeIn 0.5s, float ${animationDuration}s linear`;
+            
+            document.getElementById('hearts').appendChild(heart);
+            
+            // Xóa trái tim sau khi hoàn thành animation
+            setTimeout(() => {
+                heart.remove();
+            }, animationDuration * 1000);
+        }
+        
+        // Tạo hoa bay
+        function createFlower() {
+            const flowers = ['🌸', '🌺', '🌷', '💮', '🏵️'];
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+            
+            // Vị trí ngẫu nhiên
+            const left = Math.random() * 100;
+            const animationDuration = 5 + Math.random() * 7;
+            const size = 1.5 + Math.random();
+            
+            flower.style.left = `${left}%`;
+            flower.style.animationDuration = `${animationDuration}s`;
+            flower.style.fontSize = `${size}rem`;
+            
+            document.body.appendChild(flower);
+            
+            // Xóa hoa sau khi hoàn thành animation
+            setTimeout(() => {
+                flower.remove();
+            }, animationDuration * 1000);
+        }
+        
+        // Tạo confetti
+        function createConfetti() {
+            const colors = document.body.classList.contains('dark-mode') 
+                ? ['#1e3c72', '#4a7dff', '#94a3b8', '#475569', '#cbd5e1'] 
+                : ['#1e3c72', '#4a7dff', '#94a3b8', '#475569', '#cbd5e1'];
+            
+            for (let i = 0; i < 70; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                
+                // Vị trí ngẫu nhiên
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const size = 6 + Math.random() * 10;
+                const shape = Math.random() > 0.5 ? '0' : '50%';
+                
+                confetti.style.left = `${left}%`;
+                confetti.style.top = `${top}%`;
+                confetti.style.backgroundColor = color;
+                confetti.style.opacity = '1';
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                confetti.style.borderRadius = shape;
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                document.body.appendChild(confetti);
+                
+                // Xóa confetti sau khi hiển thị
+                setTimeout(() => {
+                    confetti.remove();
+                }, 3000);
+            }
+        }
+        
+        // Chức năng chuyển đổi chế độ sáng/tối
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('.theme-icon');
+        const themeText = themeToggle.querySelector('span:last-child');
+        
+        themeToggle.addEventListener('click', function() {
+            const body = document.body;
+            const isDarkMode = body.classList.contains('dark-mode');
+            
+            if (isDarkMode) {
+                body.classList.remove('dark-mode');
+                body.classList.add('light-mode');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Chế độ tối';
+            } else {
+                body.classList.remove('light-mode');
+                body.classList.add('dark-mode');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Chế độ sáng';
+            }
+        });
+        
+        // Tạo hiệu ứng liên tục
+        setInterval(createHeart, 600);
+        setInterval(createFlower, 1200);
+        
+        // Tạo confetti khi click vào thiệp
+        document.querySelector('.card').addEventListener('click', createConfetti);
+        
+        // Tạo confetti ban đầu
+        setTimeout(createConfetti, 1000);
+        
+        // Hiệu ứng gõ chữ cho tiêu đề
+        const title = document.querySelector('.title');
+        const originalText = title.textContent;
+        title.textContent = '';
+        
+        let i = 0;
+        const typeWriter = () => {
+            if (i < originalText.length) {
+                title.textContent += originalText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        };
+        
+        // Bắt đầu hiệu ứng gõ chữ sau khi trang load
+        window.onload = function() {
+            setTimeout(typeWriter, 1000);
+        };
+    </script>
+</body>
+</html>
